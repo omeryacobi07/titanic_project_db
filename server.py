@@ -7,6 +7,12 @@ from datetime import datetime
 app = FastAPI()
 model = joblib.load("model.pkl")
 
+
+@app.get("/")
+def home():
+    return {"message": "Titanic survival prediction API. Use /predict?pclass=1&sex=female&age=25&fare=100 or /history"}
+
+
 # create the database and the table (only the first time)
 conn = sqlite3.connect("predictions.db")
 conn.execute("""
